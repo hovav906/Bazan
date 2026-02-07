@@ -1,0 +1,19 @@
+<div class="card-container">
+  <div class="card-header">
+    <h3>{{item.equipmentName}}</h3>
+    <span class="status-badge" [attr.data-status]="item.status">
+      {{item.status}}
+    </span>
+  </div>
+
+  <div class="card-body">
+    <div class="meta-item"><strong>SN:</strong> {{item.serialNumber}}</div>
+    <div class="meta-item"><strong>Category:</strong> {{item.categoryName}}</div>
+    <div class="meta-item"><strong>Location:</strong> {{item.locationName}}</div>
+  </div>
+
+  <div class="card-footer">
+    <button class="btn btn-detail" (click)="onViewDetailsClick()">View Details</button>
+    <button class="btn btn-delete" (click)="onDeleteClick()">Delete Item</button>
+  </div>
+</div>

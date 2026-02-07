@@ -1,0 +1,28 @@
+.detail-wrapper {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 20px;
+  overflow: auto;
+}
+
+.header-actions {
+  display: flex;
+  grid-area: 0.5rem;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+
+  button {
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid #ddd;
+    background: white;
+
+    &.btn-back {
+      background: #eb445a;
+      color: white;
+      border: none;
+    }
+  }
+}

@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Backend</name>
+    </assembly>
+    <members>
+        <member name="M:Backend.Controllers.EquipmentController.GetAll(System.Int32,System.Int32)">
+            <summary>
+            Retrieves a paginated list of all equipment.
+            </summary>
+            <response code="200">Returns the list of equipment.</response>
+            <response code="404">If no equipment matches the query.</response>
+        </member>
+        <member name="M:Backend.Controllers.EquipmentController.GetById(System.Int32)">
+            <summary>
+            Retrieves a specific equipment item by its unique ID.
+            </summary>
+            <param name="id">The unique integer ID of the equipment.</param>
+            <response code="200">Returns the requested equipment item.</response>
+            <response code="404">If the equipment with the given ID does not exist.</response>
+        </member>
+        <member name="M:Backend.Controllers.EquipmentController.Search(System.String,System.Nullable{System.Int32},System.Nullable{System.DateTime})">
+            <summary>
+            Searches for equipment based on name, category name, or purchase date.
+            </summary>
+            <param name="name">Optional: Partial or full name of the equipment.</param>
+            <param name="category">Optional: The id of the category.</param>
+            <param name="date">Optional: The specific purchase date to filter by.</param>
+            <response code="200">Returns a list of equipment matching the search criteria.</response>
+            <response code="500">If an internal server error occurs.</response>
+        </member>
+        <member name="M:Backend.Controllers.EquipmentController.GetByCategory(System.Int32)">
+            <summary>
+            Retrieves all equipment belonging to a specific category.
+            </summary>
+            <param name="categoryId">The unique ID of the category.</param>
+            <response code="200">Returns a list of equipment for the category.</response>
+            <response code="404">If the category is not found or empty.</response>
+        </member>
+        <member name="M:Backend.Controllers.EquipmentController.Create(Backend.DTOs.EquipmentDtos.EquipmentCreateUpdateDto)">
+            <summary>
+            Creates a new equipment record.
+            </summary>
+            <param name="dto">Equipment data. Status must be one of: Active, InActive, Broken, OutDated.</param>
+            <response code="201">Created successfully.</response>
+            <response code="400">Validation failed (e.g., invalid Status or empty name).</response>
+        </member>
+        <member name="M:Backend.Controllers.EquipmentController.Update(System.Int32,Backend.DTOs.EquipmentDtos.EquipmentCreateUpdateDto)">
+            <summary>
+            Updates an existing equipment record.
+            </summary>
+            <param name="id">The ID of the equipment to update.</param>
+            <param name="dto">Equipment data. Status must be one of: Active, InActive, Broken, OutDated.</param>
+            <response code="204">Update successful, no content returned.</response>
+            <response code="404">If the equipment to update was not found.</response>
+        </member>
+        <member name="M:Backend.Controllers.EquipmentController.Delete(System.Int32)">
+            <summary>
+            Deletes a specific equipment record.
+            </summary>
+            <param name="id">The ID of the equipment to delete.</param>
+            <response code="204">Deletion successful.</response>
+            <response code="404">If the equipment was not found.</response>
+        </member>
+        <member name="T:Program">
+            <summary>
+            Auto-generated public partial Program class for top-level statement apps.
+            </summary>
+        </member>
+    </members>
+</doc>

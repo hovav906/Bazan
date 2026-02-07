@@ -1,0 +1,65 @@
+<ion-content class="ion-padding">
+
+  <h1 class="main-header">
+    Equipment Manager
+    <ion-button size="small" shape="round" class="ion-no-margin" color="light" (click)="onAddEquipment()">
+      <ion-icon name="add" slot="icon-only"></ion-icon>
+    </ion-button>
+    <ion-button size="small" shape="round" class="ion-no-margin" color="light" (click)="openSearchModal()">
+      <ion-icon name="search-outline" slot="icon-only"></ion-icon>
+    </ion-button>
+  </h1>
+
+  @if(isLoading){
+  <div class="ion-text-center ion-margin ion-padding">
+    <div class="loading-text">Loading equipment...</div>
+    <ion-spinner name="dots"></ion-spinner>
+  </div>
+  }
+  @else {
+  @if (isSearchResult) {
+    <div class="ion-padding">
+      <ion-chip color="primary" (click)="clearSearch()">
+        <ion-label>Showing Search Results</ion-label>
+        <ion-icon name="close-circle"></ion-icon>
+      </ion-chip>
+    </div>
+  }
+  @else {
+  <div class="actions-container">
+    <ion-button (click)="getPrevPage()" [disabled]="isLoadingPage">
+      previous page
+    </ion-button>
+    <div>
+      {{currentPage}}
+    </div>
+    <ion-button (click)="getNextPage()" [disabled]="isLoadingPage">
+      next page
+    </ion-button>
+    <div class="form-group">
+      <select id="category" [(ngModel)]="categoryFilter" (change)="filter()">
+        <option value="">Every Category</option>
+        <option [value]="1">Computers</option>
+        <option [value]="2">Networking</option>
+        <option [value]="3">Peripherals</option>
+        <option [value]="4">Tools</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <select id="status" [(ngModel)]="statusFilter" (change)="filter()">
+        <option value="">Every Status</option>
+        <option value="Active">Active</option>
+        <option value="InActive">InActive</option>
+        <option value="Broken">Broken</option>
+        <option value="OutDated">OutDated</option>
+      </select>
+    </div>
+  </div>
+  }
+
+  <app-equipment-list [equipment]="equipment" (onItemDeleted)="onItemDeleted($event)"
+    (refreshItem)="onRefresh($event)"></app-equipment-list>
+  }
+
+</ion-content>

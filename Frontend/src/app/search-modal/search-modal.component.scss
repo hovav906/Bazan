@@ -1,0 +1,48 @@
+.search-window {
+  padding: 24px;
+
+  .form-group {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+
+    label {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input,
+    select {
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+    }
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+
+    button {
+      padding: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #3880ff;
+      color: white;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: #eb445a;
+      color: white;
+      border: none;
+
+    }
+  }
+}

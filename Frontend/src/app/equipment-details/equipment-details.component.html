@@ -1,0 +1,43 @@
+<div class="detail-wrapper">
+  <div class="header-actions">
+    <button class="btn-back" (click)="close(false)">← Back</button>
+    <button class="btn-edit" [class.active]="isEditMode" (click)="toggleEdit()">
+      {{ isEditMode ? 'Cancel' : 'Edit Equipment' }}
+    </button>
+  </div>
+
+  @if (!isEditMode) {
+  <div class="info-card">
+    <div class="info-header">
+      <h1>{{ item?.equipmentName }}</h1>
+      <span class="status-pill" [attr.data-status]="item?.status">
+        {{ item?.status }}
+      </span>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-item">
+        <label>Serial Number</label>
+        <p>{{ item?.serialNumber }}</p>
+      </div>
+      <div class="info-item">
+        <label>Category</label>
+        <p>{{ item?.categoryName }}</p>
+      </div>
+      <div class="info-item">
+        <label>Location</label>
+        <p>{{ item?.locationName }}</p>
+      </div>
+      <div class="info-item">
+        <label>Purchase Date</label>
+        <p>{{ item?.purchaseDate | date:'dd/MM/yyyy' }}</p>
+      </div>
+    </div>
+  </div>
+  } @else {
+  <div class="form-container">
+    <app-equipment-form [initialData]="item" submitLabel="Save Changes" (formSubmit)="onUpdate($event)">
+    </app-equipment-form>
+  </div>
+  }
+</div>

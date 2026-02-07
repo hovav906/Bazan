@@ -1,0 +1,9 @@
+<div class="detail-wrapper">
+  <div class="header-actions">
+    <button class="btn-back" (click)="close(false)">← Back</button>
+  </div>
+  <div class="form-container">
+    <app-equipment-form submitLabel="Create Changes" (formSubmit)="onAdd($event)">
+    </app-equipment-form>
+  </div>
+</div>

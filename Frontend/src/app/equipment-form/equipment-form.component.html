@@ -1,0 +1,70 @@
+<form [formGroup]="equipmentForm" (ngSubmit)="submit()" class="custom-form">
+  <div class="form-group">
+    <label for="name">Equipment Name</label>
+    <input id="name" type="text" formControlName="equipmentName" placeholder="e.g. Dell Latitude 5420">
+    @if (equipmentForm.get('equipmentName')?.touched && equipmentForm.get('equipmentName')?.invalid) {
+    <span class="error">Name is required</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="sn">Serial Number</label>
+    <input id="sn" type="text" formControlName="serialNumber" placeholder="SN-1234">
+    @if (equipmentForm.get('serialNumber')?.touched && equipmentForm.get('serialNumber')?.invalid) {
+    <span class="error">Format must be SN-0000</span>
+    }
+  </div>
+
+  <div class="form-group">
+    <label for="category">Category</label>
+    <select id="category" formControlName="categoryId">
+      <option value="" disabled>Select Category</option>
+      <option [value]="1">Computers</option>
+      <option [value]="2">Networking</option>
+      <option [value]="3">Peripherals</option>
+      <option [value]="4">Tools</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="location">Location</label>
+    <select id="location" formControlName="locationId">
+      <option value="" disabled>Select Location</option>
+      <option [value]="1">Warehouse A</option>
+      <option [value]="2">Warehouse B</option>
+      <option [value]="3">IT Storage</option>
+      <option [value]="4">Lab 101</option>
+      <option [value]="5">Lab 202</option>
+      <option [value]="6">Office East</option>
+      <option [value]="7">Office West</option>
+      <option [value]="8">Repair Room</option>
+      <option [value]="9">Security Room</option>
+      <option [value]="10">Spare Parts</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="status">Status</label>
+    <select id="status" formControlName="status">
+      <option value="" disabled>Select Status</option>
+      <option value="Active">Active</option>
+      <option value="InActive">InActive</option>
+      <option value="Broken">Broken</option>
+      <option value="OutDated">OutDated</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label for="date">Purchase Date</label>
+    <input id="date" type="date" formControlName="purchaseDate">
+    @if (equipmentForm.get('purchaseDate')?.errors?.['futureDate']) {
+    <span class="error">Date cannot be in the future</span>
+    }
+  </div>
+
+  <div class="form-actions full-width">
+    <button type="submit" class="btn-submit">
+      {{ submitLabel }}
+    </button>
+  </div>
+</form>

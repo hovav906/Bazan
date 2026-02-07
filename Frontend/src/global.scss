@@ -1,0 +1,101 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+// @import "@ionic/angular/css/palettes/dark.system.css";
+
+input,
+select {
+  color-scheme: light;
+}
+
+ion-button {
+  text-transform: none;
+}
+
+ion-modal {
+  --border-radius: 12px;
+  --width: fit-content;
+  --max-height: 90%;
+  --max-width: 90%;
+}
+
+ion-toast.error {
+  --background: #ff8484;
+  --box-shadow: 3px 3px 10px 0 rgba(0, 0, 0, 0.2);
+  --color: #000000;
+
+  &::part(button) {
+    font-weight: bold;
+    color: #000000;
+    border-radius: 5px;
+  }
+}
+
+ion-toast.warning {
+  --background: #fff584;
+  --box-shadow: 3px 3px 10px 0 rgba(0, 0, 0, 0.2);
+  --color: #000000;
+
+  &::part(button) {
+    font-weight: bold;
+    color: #000000;
+    border-radius: 5px;
+  }
+}
+
+ion-toast.alert {
+  --background: #bedfff;
+  --box-shadow: 3px 3px 10px 0 rgba(0, 0, 0, 0.2);
+  --color: #000000;
+
+  &::part(button) {
+    color: #000000;
+    font-weight: bold;
+    border-radius: 5px;
+  }
+}
+
+ion-toast.success {
+  --background: #92f65d;
+  --box-shadow: 3px 3px 10px 0 rgba(0, 0, 0, 0.2);
+  --color: #000000;
+
+  &::part(button) {
+    font-weight: bold;
+    color: #000000;
+    border-radius: 5px;
+  }
+}
